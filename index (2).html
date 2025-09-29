@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Угадай число</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎮 Угадай число от 1 до 10!</h2>
+  <input type="number" id="guess" min="1" max="10" placeholder="Введи число">
+  <br>
+  <button onclick="checkGuess()">Проверить</button>
+  <p id="result"></p>
+
+  <script>
+    // Генерируем случайное число при загрузке
+    const secret = Math.floor(Math.random() * 10) + 1;
+
+    function checkGuess() {
+      const input = document.getElementById("guess").value;
+      const result = document.getElementById("result");
+      
+      if (!input) {
+        result.textContent = "Введите число!";
+        return;
+      }
+
+      const num = parseInt(input);
+      if (num === secret) {
+        result.textContent = "🎉 Поздравляю! Ты угадал!";
+        // Отправляем результат в Telegram
+        Telegram.WebApp.sendData(JSON.stringify({ result: "win", number: num }));
+        Telegram.WebApp.close();
+      } else if (num < secret) {
+        result.textContent = "🔺 Больше!";
+      } else {
+        result.textContent = "🔻 Меньше!";
+      }
+    }
+  </script>
+</body>
+</html>
